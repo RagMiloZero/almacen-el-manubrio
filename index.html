@@ -572,6 +572,59 @@
      Para cambiar la ubicación, reemplaza el src del iframe por el de "Insertar un mapa" en Google Maps. */
   .map-frame { position: relative; width: 100%; aspect-ratio: 4 / 3; }
   .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ===== Móvil: menos vertical, más compacto ===== */
+  @media (max-width: 640px) {
+    main { padding: 40px 16px 56px; }
+    .panel + .panel, .panel.venta-bg { margin-top: 52px; }
+    .panel.venta-bg { padding: 20px 16px; border-radius: 16px; box-shadow: 6px 6px 0 var(--naranja); }
+    .panel h2 { font-size: 24px; margin-bottom: 18px; }
+    .panel h2 { line-height: 1.2; }
+
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card { padding: 14px; gap: 6px; box-shadow: 4px 4px 0 var(--negro); }
+    .card .icon { width: 40px; height: 40px; margin-bottom: 2px; }
+    .card .icon svg { width: 22px; height: 22px; }
+    .card h3 { font-size: 14px; line-height: 1.2; }
+    .card p { font-size: 12px; line-height: 1.4; }
+    .card .price { font-size: 12px; margin-top: 4px; }
+    .card-img { height: 100px; }
+    .tag { font-size: 9px; padding: 2px 8px; }
+
+    .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .logo-box { height: 96px; font-size: 12px; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gallery .ph { font-size: 12px; }
+    .cinta { padding: 18px 0; }
+    .cinta-item { height: 60px; }
+    .cinta-item img { height: 60px; }
+    .cinta-grupo { gap: 40px; padding-right: 40px; }
+
+    header.hero { min-height: auto; }
+    header.hero .wrap { gap: 22px; padding: 0 16px; }
+    header.hero h1 { font-size: 34px; }
+    header.hero p { font-size: 15px; }
+    .hero-acciones { margin-top: 18px; }
+    .btn { font-size: 13px; min-height: 44px; padding: 10px 16px; }
+    .hero-photo { height: 200px; padding: 12px; border-radius: 16px; box-shadow: 5px 5px 0 var(--naranja); }
+
+    nav.topbar .inner { padding: 10px 12px; gap: 6px; }
+    nav.topbar .brand-name { font-size: 15px; }
+    nav.topbar button.tab { font-size: 11px; padding: 7px 10px; }
+    nav.topbar a.wa { font-size: 11px; padding: 7px 10px; }
+
+    .visit-wrap { padding: 20px; gap: 22px; border-radius: 16px; }
+    .visit-text { gap: 14px; }
+    .visit-item .value { font-size: 15px; }
+    .map-frame { aspect-ratio: 4 / 3; }
+
+    .cta-band { padding: 0 16px 56px; }
+    .cta-band .band { padding: 20px; gap: 12px; text-align: center; justify-content: center; }
+    .cta-band h2 { font-size: 20px; }
+
+    footer { padding: 22px 16px; font-size: 13px; }
+    .flotante { width: 54px; height: 54px; right: 14px; bottom: 14px; }
+  }
 </style>
 </head>
 <body>
