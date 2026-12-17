@@ -62,12 +62,12 @@
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Space Mono', monospace;
     color: var(--negro);
     background: var(--blanco);
     line-height: 1.55;
   }
-  h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+  h1, h2, h3 { font-family: 'Bungee', sans-serif; font-weight: 400; margin: 0; }
   a { color: inherit; text-decoration: none; }
   a:hover { opacity: .85; }
   button { font-family: inherit; }
@@ -97,7 +97,7 @@
     white-space: nowrap;
   }
   .brand-name {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Bungee', sans-serif;
     font-weight: 700;
     font-size: 18px;
     letter-spacing: .02em;
@@ -547,9 +547,41 @@
     .panel + .panel, .panel.venta-bg { margin-top: 80px; }
     .panel h2 { margin-bottom: 24px; }
   }
+
+  /* MARCAS: cinta horizontal que se mueve de izquierda a derecha */
+  .cinta {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 2.5px solid #0A0A0B;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #0A0A0B;
+    padding: 28px 0;
+  }
+  .cinta-pista { display: flex; width: max-content; animation: cinta 28s linear infinite; }
+  .cinta:hover .cinta-pista { animation-play-state: paused; }
+  .cinta-grupo { display: flex; align-items: center; gap: 64px; padding: 0 32px 0 0; margin: 0; list-style: none; }
+  .cinta-item { display: flex; align-items: center; justify-content: center; height: 80px; min-width: 120px; }
+  .cinta-item img { height: 80px; width: auto; max-width: 220px; object-fit: contain; }
+  @keyframes cinta { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cinta-pista { animation: none; }
+    .cinta { overflow-x: auto; }
+  }
+
+  /* MAPA: cuadro responsive con proporción 4:3.
+     Para cambiar la ubicación, reemplaza el src del iframe por el de "Insertar un mapa" en Google Maps. */
+  .map-frame { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+  .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
+<!--
+  IMÁGENES: en el archivo de trabajo están en img/ (venta.jpg, hero.jpg, cascos-ia.jpg, mecanico.jpg,
+  ropa.jpg, mantenimiento.jpg, ciclas.jpg, whatsapp.png). El archivo entregado de una sola pieza las
+  incorpora en base64 para que funcione sin carpetas. Cuando el catálogo crezca: guarda las fotos en
+  img/ optimizadas (WebP, máx. 1600 px de ancho), usa src="img/archivo.webp" con loading="lazy" y
+  width/height, y no las conviertas a base64.
+-->
 
 <nav class="topbar" aria-label="Menú principal">
   <div class="inner">
@@ -561,11 +593,11 @@
       </svg>
       <span class="brand-name">EL MANUBRIO</span>
     </div>
-    <button class="tab" data-target="servicios" aria-selected="true">Servicios</button>
-    <button class="tab" data-target="venta" aria-selected="false">Venta</button>
-    <button class="tab" data-target="marcas" aria-selected="false">Marcas</button>
-    <button class="tab" data-target="trabajo" aria-selected="false">Nuestro trabajo</button>
-    <button class="tab" data-target="visitanos" aria-selected="false">Visítanos</button>
+    <button class="tab" type="button" aria-controls="servicios" data-target="servicios" aria-selected="true">Servicios</button>
+    <button class="tab" type="button" aria-controls="venta" data-target="venta" aria-selected="false">Venta</button>
+    <button class="tab" type="button" aria-controls="marcas" data-target="marcas" aria-selected="false">Marcas</button>
+    <button class="tab" type="button" aria-controls="trabajo" data-target="trabajo" aria-selected="false">Nuestro trabajo</button>
+    <button class="tab" type="button" aria-controls="visitanos" data-target="visitanos" aria-selected="false">Visítanos</button>
     <a class="wa" href="https://wa.me/573138767114?text=Hola%2C%20quiero%20agendar%20un%20servicio" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </nav>
@@ -599,37 +631,37 @@
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 8V4M9 16l-2 4M15 16l2 4"/></svg></div>
         <h3>Ajuste de frenos</h3>
         <p>Frenos que rozan, pierden fuerza o hacen ruido.</p>
-        <span class="price">Precio: <span class="todo">completar</span></span>
+        <span class="price">Desde <span class="todo" title="Reemplazar por el precio real">$ ______</span></span>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="11" height="6" rx="3"/><rect x="10.5" y="9" width="11" height="6" rx="3"/></svg></div>
         <h3>Ajuste de transmisión</h3>
         <p>Cambios que saltan o no entran bien, cadena y piñones.</p>
-        <span class="price">Precio: <span class="todo">completar</span></span>
+        <span class="price">Desde <span class="todo" title="Reemplazar por el precio real">$ ______</span></span>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
         <h3>Calibración de ruedas</h3>
         <p>Centrado y tensión de radios para que la rueda gire recta.</p>
-        <span class="price">Precio: <span class="todo">completar</span></span>
+        <span class="price">Desde <span class="todo" title="Reemplazar por el precio real">$ ______</span></span>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"><path d="M7 4h10v4H7z"/><path d="M12 8v12M9 20h6"/></svg></div>
         <h3>Llantas y cámaras</h3>
         <p>Parches, cambio de cámara y de llanta.</p>
-        <span class="price">Precio: <span class="todo">completar</span></span>
+        <span class="price">Desde <span class="todo" title="Reemplazar por el precio real">$ ______</span></span>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div>
         <h3>Inspección general</h3>
         <p>Revisión de seguridad antes de salir a rodar.</p>
-        <span class="price">Precio: <span class="todo">completar</span></span>
+        <span class="price">Desde <span class="todo" title="Reemplazar por el precio real">$ ______</span></span>
       </div>
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
         <h3>Limpieza y lubricación</h3>
         <p>Limpieza completa de cadena y partes móviles.</p>
-        <span class="price">Precio: <span class="todo">completar</span></span>
+        <span class="price">Desde <span class="todo" title="Reemplazar por el precio real">$ ______</span></span>
       </div>
     </div>
   </section>
@@ -660,12 +692,25 @@
   </section>
 
   <section id="marcas" class="panel">
+    <!--
+      MARCAS: para agregar una marca, copia una línea <li class="cinta-item"> y cambia el src y el alt.
+      Usa logos oficiales (kit de prensa de cada marca) en PNG de máximo 500 px, con fondo transparente o blanco.
+      La cinta se repite sola: no hace falta cambiar nada más.
+    -->
     <h2>Marcas que trabajamos</h2>
-    <div class="logos">
-      <div class="logo-box">Logo marca 1<br><span class="todo">agregar</span></div>
-      <div class="logo-box">Logo marca 2<br><span class="todo">agregar</span></div>
-      <div class="logo-box">Logo marca 3<br><span class="todo">agregar</span></div>
-      <div class="logo-box">Logo marca 4<br><span class="todo">agregar</span></div>
+    <div class="cinta" aria-label="Marcas que trabajamos">
+      <div class="cinta-pista">
+        <ul class="cinta-grupo">
+          <li class="cinta-item"><img src="img/marca-gw.png" alt="Logo de GW, made for winners"></li>
+          <li class="cinta-item"><img src="img/marca-trek.png" alt="Logo de Trek"></li>
+          <li class="cinta-item"><img src="img/marca-shimano.png" alt="Logo de Shimano"></li>
+        </ul>
+        <ul class="cinta-grupo" aria-hidden="true">
+          <li class="cinta-item"><img src="img/marca-gw.png" alt="Logo de GW, made for winners"></li>
+          <li class="cinta-item"><img src="img/marca-trek.png" alt="Logo de Trek"></li>
+          <li class="cinta-item"><img src="img/marca-shimano.png" alt="Logo de Shimano"></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -702,6 +747,7 @@
         </div>
       </div>
       <div class="visit-map">
+        <!-- MAPA: src del iframe = "Insertar un mapa" de Google Maps. Dirección: Cra. 24 #5-50, Melgar, Tolima. -->
         <div class="map-frame">
           <iframe
             title="Mapa de El Manubrio en Melgar"
@@ -735,29 +781,50 @@
 </footer>
 
 <script>
+  /*
+    Pestañas en una sola página:
+    - Clic en una pestaña: baja suavemente hasta la sección.
+    - Al bajar, la pestaña de la sección visible queda marcada (aria-selected).
+    - Ninguna sección se oculta: todo el contenido se ve al bajar.
+  */
   (function () {
-    var botones = document.querySelectorAll('button.tab');
-    var ids = ['servicios', 'venta', 'marcas', 'trabajo', 'visitanos'];
-    var secciones = ids.map(function (id) { return document.getElementById(id); });
+    var pestanas = Array.prototype.slice.call(document.querySelectorAll('button.tab'));
+    var ids = pestanas.map(function (b) { return b.getAttribute('data-target'); });
 
-    function marcarActivo() {
-      var y = window.scrollY + 120;
-      var actual = ids[0];
-      secciones.forEach(function (s, i) { if (s && s.offsetTop <= y) actual = ids[i]; });
-      botones.forEach(function (b) {
-        b.setAttribute('aria-selected', b.getAttribute('data-target') === actual ? 'true' : 'false');
+    function marcar(id) {
+      pestanas.forEach(function (b) {
+        b.setAttribute('aria-selected', b.getAttribute('data-target') === id ? 'true' : 'false');
       });
     }
 
-    botones.forEach(function (b) {
+    function seccionVisible() {
+      var y = window.scrollY + 120, actual = ids[0];
+      ids.forEach(function (id) {
+        var sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= y) actual = id;
+      });
+      return actual;
+    }
+
+    pestanas.forEach(function (b) {
       b.addEventListener('click', function () {
         var destino = document.getElementById(b.getAttribute('data-target'));
         if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        marcar(b.getAttribute('data-target'));
       });
     });
 
-    window.addEventListener('scroll', marcarActivo, { passive: true });
-    marcarActivo();
+    var pendiente = false;
+    window.addEventListener('scroll', function () {
+      if (pendiente) return;
+      pendiente = true;
+      window.requestAnimationFrame(function () {
+        marcar(seccionVisible());
+        pendiente = false;
+      });
+    }, { passive: true });
+
+    marcar(seccionVisible());
   })();
 </script>
 
