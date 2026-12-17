@@ -271,20 +271,13 @@
   .gallery {
     display: grid;
     gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .gallery .ph {
+  .gallery img {
+    width: 100%;
     aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    background: var(--gris-50);
-    border: 1px dashed var(--gris-200);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gris-500);
-    font-size: 14px;
-    text-align: center;
-    padding: 12px;
+    object-fit: cover;
+    display: block;
   }
 
   /* Fotos reales del almacén */
@@ -500,11 +493,6 @@
     border-radius: 16px;
     box-shadow: 6px 6px 0 var(--negro);
   }
-  .gallery .ph {
-    border: 2.5px dashed var(--negro);
-    border-radius: 16px;
-    background: var(--blanco);
-  }
   .panel.venta-bg {
     border: 2.5px solid var(--negro);
     box-shadow: 8px 8px 0 var(--naranja);
@@ -594,7 +582,7 @@
     .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .logo-box { height: 96px; font-size: 12px; }
     .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .gallery .ph { font-size: 12px; }
+    .gallery img:last-child { grid-column: 1 / -1; }
     .cinta { padding: 18px 0; }
     .cinta-item { height: 60px; }
     .cinta-item img { height: 60px; }
@@ -813,7 +801,6 @@
       <img src="img/mantenimiento.jpg" alt="Herramientas de taller colgadas en la pared">
       <img src="img/mecanico.jpg" alt="Mecánico ajustando la cadena de una bicicleta">
       <img src="img/ropa.jpg" alt="Ropa de ciclismo colgada en un perchero">
-      <div class="ph">Foto de los dueños<br><span class="todo">reemplazar</span></div>
     </div>
   </section>
 
